@@ -1,0 +1,47 @@
+CREATE DATABASE IF NOT EXISTS buah_segar_elvi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE buah_segar_elvi;
+
+CREATE TABLE IF NOT EXISTS products (
+ id INT UNSIGNED PRIMARY KEY,
+ name VARCHAR(150) NOT NULL,
+ emoji VARCHAR(12) DEFAULT NULL,
+ category VARCHAR(80) NOT NULL,
+ price INT UNSIGNED NOT NULL,
+ old_price INT UNSIGNED DEFAULT NULL,
+ stock INT UNSIGNED NOT NULL DEFAULT 0,
+ rating DECIMAL(3,2) DEFAULT 0,
+ is_featured TINYINT(1) NOT NULL DEFAULT 0,
+ is_active TINYINT(1) NOT NULL DEFAULT 1,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS orders (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ order_code VARCHAR(80) NOT NULL UNIQUE,
+ customer_name VARCHAR(150) NOT NULL,
+ customer_phone VARCHAR(40) DEFAULT NULL,
+ customer_address TEXT,
+ total_amount BIGINT UNSIGNED NOT NULL,
+ payment_status ENUM('pending','paid','failed') NOT NULL DEFAULT 'pending',
+ payment_method VARCHAR(80) DEFAULT NULL,
+ midtrans_order_id VARCHAR(100) DEFAULT NULL,
+ midtrans_transaction_id VARCHAR(100) DEFAULT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ INDEX idx_orders_status(payment_status),
+ INDEX idx_orders_created(created_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS order_items (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ order_id BIGINT UNSIGNED NOT NULL,
+ product_id INT UNSIGNED DEFAULT NULL,
+ product_name VARCHAR(150) NOT NULL,
+ quantity DECIMAL(10,2) NOT NULL,
+ unit_price INT UNSIGNED NOT NULL,
+ subtotal BIGINT UNSIGNED NOT NULL,
+ CONSTRAINT fk_order_items_order FOREIGN KEY(order_id) REFERENCES orders(id) ON DELETE CASCADE,
+ CONSTRAINT fk_order_items_product FOREIGN KEY(product_id) REFERENCES products(id) ON DELETE SET NULL,
+ INDEX idx_order_items_order(order_id)
+) ENGINE=InnoDB;

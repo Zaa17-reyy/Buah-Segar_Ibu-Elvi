@@ -1,0 +1,15 @@
+{
+  "name": "buah-segar-ibu-elvi",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "midtrans-client": "^1.4.2"
+  }
+}
